@@ -22,10 +22,7 @@ let package = Package(
         ),
         .executableTarget(
             name: "WaveAudiOohApp",
-            dependencies: ["WaveAudiOoh"],
-            resources: [
-                .process("Info.plist")
-            ]
+            dependencies: ["WaveAudiOoh"]
         ),
         .testTarget(name: "WaveAudiOohTests", dependencies: ["WaveAudiOoh"])
     ]

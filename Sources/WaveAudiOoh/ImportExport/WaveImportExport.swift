@@ -16,9 +16,10 @@ public enum WaveImportExportError: Error, LocalizedError {
 public struct WaveImportExportService: Sendable {
     public init() {}
 
-    public func importedClip(from url: URL) throws -> WaveClip {
+    public func importedClip(from url: URL) async throws -> WaveClip {
         let asset = AVURLAsset(url: url)
-        let duration = CMTimeGetSeconds(asset.duration)
+        let cmDuration = try await asset.load(.duration)
+        let duration = CMTimeGetSeconds(cmDuration)
         return WaveClip(name: url.deletingPathExtension().lastPathComponent, fileURL: url, duration: duration)
     }
 
